@@ -16,6 +16,7 @@
         }
         :root { --red: #d90429; --red-dark: #9b001a; --muted: #666; }
 
+        /* AUTH */
         #authScreen { position: fixed; inset: 0; z-index: 3000; background: linear-gradient(135deg, #fff 0%, #efeff2 100%); display: flex; align-items: center; justify-content: center; padding: 1rem; }
         .auth-box { background: #fff; border-radius: 24px; padding: 2.2rem; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.09); border: 1px solid rgba(0,0,0,0.05); }
         .auth-box h1 { font-size: 1.8rem; margin-bottom: 0.3rem; letter-spacing: 1px; }
@@ -28,21 +29,34 @@
         .switch-auth a { color: var(--red); cursor: pointer; font-weight: 600; }
         .auth-msg { font-size: 0.85rem; margin-top: 0.6rem; text-align: center; color: var(--red); }
 
+        /* SITE */
         #siteContent { display: none; }
-        header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0.9rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+        header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0.9rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
         .logo { font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; }
         .logo span { color: var(--red); }
         .nav-links { display: flex; gap: 1.2rem; list-style: none; flex-wrap: wrap; }
         .nav-links a { text-decoration: none; color: #111; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
         .nav-links a:hover { color: var(--red); }
-        .user-zone { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .user-zone { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
         .user-zone span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
         .contact-btn { background: var(--red); color: #fff; padding: 0.5rem 0.9rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.85rem; }
         .logout-btn { background: #111; color: #fff; border: none; padding: 0.5rem 0.9rem; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
         .dev-btn { background: #222; color: #fff; border: none; padding: 0.5rem 0.9rem; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-weight: 700; }
 
-        .hero { text-align: center; padding: 3.5rem 1rem 2rem; max-width: 900px; margin: auto; }
-        .hero h1 { font-size: 2.6rem; font-weight: 900; margin-bottom: 0.8rem; }
+        /* PANIER BOUTON */
+        .cart-btn {
+            position: relative; background: #111; color: #fff; border: none;
+            padding: 0.5rem 0.9rem; border-radius: 50px; cursor: pointer;
+            font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; gap: 0.3rem;
+        }
+        .cart-badge {
+            background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 900;
+            min-width: 20px; height: 20px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+        }
+
+        .hero { text-align: center; padding: 3rem 1rem 1.5rem; max-width: 900px; margin: auto; }
+        .hero h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 0.8rem; }
         .hero h1 span { color: var(--red); }
         .hero p { color: var(--muted); font-size: 1.05rem; }
 
@@ -52,7 +66,7 @@
 
         .products-container { padding: 1rem 5% 5rem; max-width: 1400px; margin: auto; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.8rem; }
-        .card { background: rgba(255,255,255,0.92); border-radius: 20px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.4s, box-shadow 0.4s; }
+        .card { background: rgba(255,255,255,0.94); border-radius: 20px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.4s, box-shadow 0.4s; display: flex; flex-direction: column; justify-content: space-between; }
         .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
         .card-img { width: 100%; height: 260px; object-fit: cover; background: #f8f8f8; }
         .card-content { padding: 1.3rem; }
@@ -63,7 +77,7 @@
         .meta strong { color: #111; }
         .buy-btn { display: block; width: 100%; background: var(--red); color: #fff; text-align: center; padding: 0.8rem; border-radius: 12px; font-weight: 800; margin-top: 0.9rem; cursor: pointer; border: none; font-size: 0.95rem; }
         .buy-btn:hover { background: var(--red-dark); }
-        .photo-btn { display: block; width: 100%; background: #1d4ed8; color: #fff; text-align: center; padding: 0.6rem; border-radius: 10px; margin-top: 0.6rem; cursor: pointer; font-size: 0.85rem; font-weight: 700; box-sizing: border-box; }
+        .photo-btn { display: block; width: 100%; background: #1d4ed8; color: #fff; text-align: center; padding: 0.55rem; border-radius: 10px; margin-top: 0.6rem; cursor: pointer; font-size: 0.82rem; font-weight: 700; box-sizing: border-box; }
         .delete-btn { background: #111; color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 8px; margin-top: 0.4rem; cursor: pointer; width: 100%; font-size: 0.8rem; font-weight: 600; }
 
         footer { background: #111; color: #fff; padding: 2.8rem 5%; text-align: center; margin-top: 3rem; }
@@ -71,15 +85,37 @@
         .payment-methods span { background: rgba(255,255,255,0.1); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
         .contact-info { font-size: 1.2rem; font-weight: 800; color: var(--red); margin: 0.8rem 0; }
 
+        /* MODALS */
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; justify-content: center; align-items: center; padding: 1rem; }
         .modal.active { display: flex; }
-        .modal-content { background: #fff; border-radius: 20px; padding: 1.8rem; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; }
+        .modal-content { background: #fff; border-radius: 20px; padding: 1.8rem; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
         .modal-content h2 { margin-bottom: 1rem; font-size: 1.3rem; }
         .modal-content label { font-size: 0.8rem; font-weight: 700; color: #444; display: block; margin-bottom: 0.2rem; }
         .modal-content input, .modal-content select { width: 100%; padding: 0.7rem; margin-bottom: 0.8rem; border: 1px solid #ddd; border-radius: 10px; font-size: 0.9rem; }
         .modal-content button.primary { width: 100%; padding: 0.85rem; background: var(--red); color: #fff; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; margin-top: 0.4rem; }
         .close-modal { float: right; cursor: pointer; font-size: 1.3rem; font-weight: 700; }
 
+        /* PANIER */
+        .cart-item {
+            display: flex; gap: 0.8rem; align-items: center;
+            padding: 0.8rem 0; border-bottom: 1px solid #eee;
+        }
+        .cart-item img {
+            width: 65px; height: 65px; object-fit: cover; border-radius: 10px; background: #f4f4f4;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.2rem; }
+        .cart-item-info p { font-size: 0.78rem; color: var(--muted); }
+        .qty-controls { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
+        .qty-btn { background: #eee; border: none; width: 26px; height: 26px; border-radius: 6px; font-weight: 900; cursor: pointer; }
+        .remove-item { background: none; border: none; color: var(--red); font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-left: 0.5rem; }
+        .cart-total-row {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #111;
+            font-size: 1.2rem; font-weight: 900;
+        }
+
+        /* NOTIFS */
         .notif-btn { position: relative; background: #fff; border: 1px solid #ddd; border-radius: 50px; padding: 0.45rem 0.75rem; cursor: pointer; }
         .notif-dot { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; background: var(--red); border-radius: 50%; }
         .notif-panel { display: none; position: fixed; top: 75px; right: 5%; width: 310px; background: #fff; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.18); padding: 1rem; z-index: 1500; max-height: 380px; overflow-y: auto; border: 1px solid #eee; }
@@ -90,7 +126,10 @@
         .dev-list { max-height: 120px; overflow-y: auto; background: #f7f7f9; padding: 0.6rem; border-radius: 10px; font-size: 0.8rem; }
         .small-note { font-size: 0.75rem; color: #777; margin-top: 0.3rem; }
 
-        @media(max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 2rem; } }
+        @media(max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+        }
     </style>
 </head>
 <body>
@@ -125,8 +164,9 @@
         </ul>
         <div class="user-zone">
             <button class="notif-btn" onclick="toggleNotifs()">🔔 <span id="notifDot" class="notif-dot" style="display:none;"></span></button>
+            <button class="cart-btn" onclick="openCartModal()">🛒 Panier <span class="cart-badge" id="cartBadge">0</span></button>
             <span id="userDisplay"></span>
-            <button id="devPanelBtn" class="dev-btn" style="display:none;" onclick="openDevModal()">⚙️ Espace Admin</button>
+            <button id="devPanelBtn" class="dev-btn" style="display:none;" onclick="openDevModal()">⚙️ Admin</button>
             <a href="tel:075626916" class="contact-btn">📞 075626916</a>
             <button class="logout-btn" onclick="logout()">Déconnexion</button>
         </div>
@@ -167,22 +207,47 @@
     </footer>
 </div>
 
-<!-- MODAL COMMANDE & PAIEMENT -->
-<div class="modal" id="orderModal">
+<!-- MODAL AJOUT AU PANIER (Choix taille / coloris / quantité) -->
+<div class="modal" id="addCartModal">
     <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('orderModal')">✖</span>
-        <h2 id="orderTitle">Commander</h2>
-        <p id="orderPrice" style="color: var(--red); font-weight: 900; margin-bottom: 1rem; font-size: 1.2rem;"></p>
+        <span class="close-modal" onclick="closeModal('addCartModal')">✖</span>
+        <h2 id="addCartTitle">Ajouter au panier</h2>
+        <p id="addCartPrice" style="color: var(--red); font-weight: 900; margin-bottom: 0.8rem;"></p>
         <label>Taille</label>
-        <select id="orderSize"></select>
+        <select id="addSize"></select>
         <label>Coloris</label>
-        <select id="orderColor"></select>
-        <label>Nom complet</label>
-        <input type="text" id="orderName" placeholder="Ton nom complet">
-        <label>Adresse de livraison</label>
-        <input type="text" id="orderAddress" placeholder="Numéro, rue, ville, code postal">
-        <button class="primary" onclick="payWithPayPal()">💳 Payer via PayPal / CB</button>
-        <p class="small-note" style="text-align:center;">Tu seras redirigé vers PayPal (CB ou compte PayPal). Ensuite, envoie la capture au 075626916.</p>
+        <select id="addColor"></select>
+        <label>Quantité</label>
+        <input type="number" id="addQty" value="1" min="1" max="20">
+        <button class="primary" onclick="confirmAddToCart()">🛒 Ajouter au panier</button>
+    </div>
+</div>
+
+<!-- MODAL PANIER + PAIEMENT -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('cartModal')">✖</span>
+        <h2>🛒 Mon Panier</h2>
+        <div id="cartItemsList"></div>
+
+        <div id="cartCheckoutZone">
+            <div class="cart-total-row">
+                <span>Total :</span>
+                <span id="cartTotalAmount" style="color: var(--red);">0.00 €</span>
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <label>Nom complet</label>
+                <input type="text" id="orderName" placeholder="Ton nom complet">
+                <label>Adresse de livraison</label>
+                <input type="text" id="orderAddress" placeholder="Numéro, rue, ville, code postal">
+            </div>
+
+            <button class="primary" onclick="checkoutCartPayPal()">💳 Payer tout le panier via PayPal / CB</button>
+            <p class="small-note" style="text-align:center;">
+                Tu seras redirigé vers PayPal pour payer la totalité du panier (CB ou PayPal). Ensuite, envoie la capture au 075626916.
+            </p>
+        </div>
     </div>
 </div>
 
@@ -209,10 +274,10 @@
         <input type="file" id="pImageFile" accept="image/*" onchange="handleImageFile(event)">
         <img id="imgPreview" style="display:none; width:100%; max-height:140px; object-fit:cover; border-radius:10px; margin-bottom:0.8rem;" />
 
-        <button class="primary" onclick="addProduct()">➕ Ajouter l'article + Envoyer mail aux inscrits</button>
+        <button class="primary" onclick="addProduct()">➕ Ajouter l'article + Notifier</button>
 
         <div class="dev-section">
-            <label>📧 Configuration EmailJS (pour envoyer les mails)</label>
+            <label>📧 Configuration EmailJS (envoi aux inscrits)</label>
             <input type="text" id="ejService" placeholder="Service ID EmailJS">
             <input type="text" id="ejTemplate" placeholder="Template ID EmailJS">
             <input type="text" id="ejPublic" placeholder="Public Key EmailJS">
@@ -247,7 +312,6 @@
     const ADMIN_PASS = "Mojito30@";
     const PAYPAL_EMAIL = "elfakiryanis35@icloud.com";
 
-    // Vraies photos de vêtements / accessoires correspondant à chaque produit
     const realClothingPhotos = {
         "T-shirt Cœur Rouge Premium": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
         "Crampons Football F50 Vert Néon": "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80",
@@ -270,17 +334,17 @@
     let products = [];
     let subscribers = [];
     let notifications = JSON.parse(localStorage.getItem('lux_notifications')) || [];
+    let cart = JSON.parse(localStorage.getItem('lux_cart')) || [];
     let currentUser = null;
     let isAdmin = false;
     let isLoginMode = true;
-    let currentOrderProduct = null;
+    let selectedProductForCart = null;
     let uploadedImageData = "";
 
     async function loadData() {
         const snap = await getDocs(collection(db, "products"));
         products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-        // Corrige automatiquement les anciennes photos aléatoires (picsum) par de vraies photos de vêtements
         for (const p of products) {
             const needsFix = !p.image || p.image.includes('picsum') || p.image.includes('placeholder');
             const matchingPhoto = realClothingPhotos[p.title];
@@ -291,6 +355,7 @@
         }
 
         renderProducts('all');
+        updateCartUI();
 
         const subSnap = await getDocs(collection(db, "subscribers"));
         subscribers = subSnap.docs.map(d => d.data().email);
@@ -345,6 +410,7 @@
         if (isAdmin) document.getElementById('devPanelBtn').style.display = 'inline-block';
         loadData();
         renderNotifications();
+        updateCartUI();
     }
 
     window.logout = async function() {
@@ -371,7 +437,7 @@
                     <div class="price">${product.price} €</div>
                     <div class="meta"><strong>Tailles :</strong> ${product.sizes}</div>
                     <div class="meta"><strong>Coloris :</strong> ${product.colors}</div>
-                    <button class="buy-btn" onclick="openOrderModal('${product.id}')">Commander / Payer</button>
+                    <button class="buy-btn" onclick="openAddToCartModal('${product.id}')">🛒 Ajouter au panier</button>
                     ${isAdmin ? `
                         <label class="photo-btn">
                             📷 Mettre ma photo exacte
@@ -403,7 +469,7 @@
                 const prod = products.find(p => p.id === id);
                 if (prod) prod.image = base64;
                 renderProducts();
-                alert("✅ Ta vraie photo est enregistrée sur le site !");
+                alert("✅ Ta vraie photo est enregistrée !");
             };
             img.src = e.target.result;
         };
@@ -416,34 +482,138 @@
         if (btn) btn.classList.add('active');
     };
 
-    window.openOrderModal = function(productId) {
-        const product = products.find(p => p.id === productId); if (!product) return;
-        currentOrderProduct = product;
-        document.getElementById('orderTitle').textContent = product.title;
-        document.getElementById('orderPrice').textContent = `Prix : ${product.price} €`;
-        document.getElementById('orderSize').innerHTML = product.sizes.split(',').map(s => `<option value="${s.trim()}">${s.trim()}</option>`).join('');
-        document.getElementById('orderColor').innerHTML = product.colors.split(',').map(c => `<option value="${c.trim()}">${c.trim()}</option>`).join('');
-        document.getElementById('orderModal').classList.add('active');
+    // --- PANIER ---
+    window.openAddToCartModal = function(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        selectedProductForCart = product;
+
+        document.getElementById('addCartTitle').textContent = product.title;
+        document.getElementById('addCartPrice').textContent = `Prix unitaire : ${product.price} €`;
+        document.getElementById('addSize').innerHTML = product.sizes.split(',').map(s => `<option value="${s.trim()}">${s.trim()}</option>`).join('');
+        document.getElementById('addColor').innerHTML = product.colors.split(',').map(c => `<option value="${c.trim()}">${c.trim()}</option>`).join('');
+        document.getElementById('addQty').value = 1;
+
+        document.getElementById('addCartModal').classList.add('active');
     };
 
-    window.payWithPayPal = function() {
+    window.confirmAddToCart = function() {
+        if (!selectedProductForCart) return;
+        const size = document.getElementById('addSize').value;
+        const color = document.getElementById('addColor').value;
+        const qty = parseInt(document.getElementById('addQty').value) || 1;
+
+        const existing = cart.find(item =>
+            item.productId === selectedProductForCart.id &&
+            item.size === size &&
+            item.color === color
+        );
+
+        if (existing) {
+            existing.qty += qty;
+        } else {
+            cart.push({
+                productId: selectedProductForCart.id,
+                title: selectedProductForCart.title,
+                price: parseFloat(selectedProductForCart.price),
+                image: selectedProductForCart.image,
+                size,
+                color,
+                qty
+            });
+        }
+
+        localStorage.setItem('lux_cart', JSON.stringify(cart));
+        updateCartUI();
+        closeModal('addCartModal');
+        alert("✅ Article ajouté au panier !");
+    };
+
+    window.updateCartUI = function() {
+        const badge = document.getElementById('cartBadge');
+        const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+        if (badge) badge.textContent = totalCount;
+
+        const list = document.getElementById('cartItemsList');
+        const totalEl = document.getElementById('cartTotalAmount');
+        const checkoutZone = document.getElementById('cartCheckoutZone');
+
+        if (!list) return;
+        list.innerHTML = '';
+
+        if (cart.length === 0) {
+            list.innerHTML = '<p style="color:#777; font-size:0.9rem; padding:1rem 0;">Votre panier est vide.</p>';
+            if (checkoutZone) checkoutZone.style.display = 'none';
+            return;
+        }
+
+        if (checkoutZone) checkoutZone.style.display = 'block';
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            const subtotal = item.price * item.qty;
+            total += subtotal;
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <img src="${item.image}" alt="">
+                <div class="cart-item-info">
+                    <h4>${item.title}</h4>
+                    <p>Taille : ${item.size} | Coloris : ${item.color}</p>
+                    <p><strong>${item.price.toFixed(2)} €</strong> × ${item.qty} = <strong>${subtotal.toFixed(2)} €</strong></p>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeCartQty(${index}, -1)">−</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeCartQty(${index}, 1)">+</button>
+                        <button class="remove-item" onclick="removeCartItem(${index})">Supprimer</button>
+                    </div>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+
+        if (totalEl) totalEl.textContent = `${total.toFixed(2)} €`;
+    };
+
+    window.changeCartQty = function(index, delta) {
+        if (!cart[index]) return;
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) cart.splice(index, 1);
+        localStorage.setItem('lux_cart', JSON.stringify(cart));
+        updateCartUI();
+    };
+
+    window.removeCartItem = function(index) {
+        cart.splice(index, 1);
+        localStorage.setItem('lux_cart', JSON.stringify(cart));
+        updateCartUI();
+    };
+
+    window.openCartModal = function() {
+        updateCartUI();
+        document.getElementById('cartModal').classList.add('active');
+    };
+
+    window.checkoutCartPayPal = function() {
+        if (cart.length === 0) return alert("Ton panier est vide.");
         const name = document.getElementById('orderName').value.trim();
         const address = document.getElementById('orderAddress').value.trim();
-        const size = document.getElementById('orderSize').value;
-        const color = document.getElementById('orderColor').value;
-        if (!name || !address) return alert("Remplis ton nom et ton adresse.");
+        if (!name || !address) return alert("Remplis ton nom et ton adresse de livraison.");
 
-        const p = currentOrderProduct;
-        const note = `Produit: ${p.title} | Taille: ${size} | Coloris: ${color} | Client: ${name} | Adresse: ${address}`;
-        const amount = parseFloat(p.price).toFixed(2);
-        const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(note)}&amount=${amount}&currency_code=EUR`;
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const summary = cart.map(i => `${i.title} (${i.size}/${i.color}) x${i.qty}`).join(' | ');
+        const note = `Client: ${name} | Adresse: ${address} | Articles: ${summary}`;
+
+        // Si 1 seul article -> _xclick classique, sinon _cart / _xclick avec total
+        const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(note.slice(0, 250))}&amount=${total.toFixed(2)}&currency_code=EUR`;
 
         window.open(paypalUrl, '_blank');
-        closeModal('orderModal');
-        alert(`✅ Redirection vers PayPal.\nMontant : ${amount} €\nAprès paiement, envoie la capture au 075626916.`);
+        closeModal('cartModal');
+        alert(`✅ Redirection vers PayPal.\nTotal du panier : ${total.toFixed(2)} €\nAprès paiement, envoie ta capture au 075626916.`);
     };
 
     window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
+
     window.openDevModal = function() {
         if (!isAdmin) return;
         document.getElementById('ejService').value = emailConfig.service_id || "";
