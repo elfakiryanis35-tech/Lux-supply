@@ -54,7 +54,7 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.8rem; }
         .card { background: rgba(255,255,255,0.92); border-radius: 20px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.4s, box-shadow 0.4s; }
         .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-        .card-img { width: 100%; height: 240px; object-fit: cover; background: #f8f8f8; }
+        .card-img { width: 100%; height: 260px; object-fit: cover; background: #f8f8f8; }
         .card-content { padding: 1.3rem; }
         .badge { display: inline-block; background: rgba(217,4,41,0.1); color: var(--red); font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 50px; text-transform: uppercase; margin-bottom: 0.5rem; }
         .card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.4rem; }
@@ -63,7 +63,8 @@
         .meta strong { color: #111; }
         .buy-btn { display: block; width: 100%; background: var(--red); color: #fff; text-align: center; padding: 0.8rem; border-radius: 12px; font-weight: 800; margin-top: 0.9rem; cursor: pointer; border: none; font-size: 0.95rem; }
         .buy-btn:hover { background: var(--red-dark); }
-        .delete-btn { background: #111; color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 8px; margin-top: 0.5rem; cursor: pointer; width: 100%; font-size: 0.8rem; font-weight: 600; }
+        .photo-btn { display: block; width: 100%; background: #1d4ed8; color: #fff; text-align: center; padding: 0.55rem; border-radius: 10px; margin-top: 0.6rem; cursor: pointer; font-size: 0.82rem; font-weight: 700; box-sizing: border-box; }
+        .delete-btn { background: #111; color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 8px; margin-top: 0.4rem; cursor: pointer; width: 100%; font-size: 0.8rem; font-weight: 600; }
 
         footer { background: #111; color: #fff; padding: 2.8rem 5%; text-align: center; margin-top: 3rem; }
         .payment-methods { display: flex; justify-content: center; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
@@ -191,7 +192,7 @@
         <span class="close-modal" onclick="closeModal('devModal')">✖</span>
         <h2>⚙️ Espace Développeur / Admin</h2>
 
-        <label>Ajouter un article</label>
+        <label>Ajouter un nouvel article</label>
         <input type="text" id="pTitle" placeholder="Titre du produit">
         <input type="text" id="pPrice" placeholder="Prix en € (ex: 29.90)">
         <select id="pCategory">
@@ -204,8 +205,7 @@
         <input type="text" id="pSizes" placeholder="Tailles (ex: S, M, L, XL)">
         <input type="text" id="pColors" placeholder="Coloris (ex: Noir, Blanc)">
         <input type="text" id="pBadge" placeholder="Badge (ex: Nouveau, Best-seller)">
-        <input type="text" id="pImage" placeholder="Lien URL de l'image (ou choisis ci-dessous)">
-        <label>Ou choisir une photo depuis ton téléphone :</label>
+        <label>Photo depuis ton téléphone :</label>
         <input type="file" id="pImageFile" accept="image/*" onchange="handleImageFile(event)">
         <img id="imgPreview" style="display:none; width:100%; max-height:140px; object-fit:cover; border-radius:10px; margin-bottom:0.8rem;" />
 
@@ -229,7 +229,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyBaKU4AB-R4DoedpLzZ_6_6WUQvphRkZ7Q",
@@ -252,20 +252,6 @@
     };
     if (emailConfig.public_key) emailjs.init({ publicKey: emailConfig.public_key });
 
-    const defaultProducts = [
-        { id: "1", title: "T-shirt Cœur Rouge Premium", category: "streetwear", price: "29.90", sizes: "S, M, L, XL", colors: "Bleu marine", image: "https://picsum.photos/seed/tshirt/600/500", badge: "Best-seller" },
-        { id: "2", title: "Crampons Football F50 Vert Néon", category: "sport", price: "59.90", sizes: "39, 40, 41, 42, 43, 44, 45", colors: "Noir / Vert", image: "https://picsum.photos/seed/f50green/600/500", badge: "Sport" },
-        { id: "3", title: "Crampons Football F50 Or", category: "sport", price: "64.90", sizes: "39, 40, 41, 42, 43, 44, 45", colors: "Or", image: "https://picsum.photos/seed/f50gold/600/500", badge: "Édition Limitée" },
-        { id: "4", title: "Crampons Football F50 Blanc", category: "sport", price: "59.90", sizes: "39, 40, 41, 42, 43, 44, 45", colors: "Blanc / Bleu", image: "https://picsum.photos/seed/f50white/600/500", badge: "Sport" },
-        { id: "5", title: "Veste Sans Manches Cargo", category: "streetwear", price: "49.90", sizes: "M, L, XL", colors: "Kaki, Violet, Gris, Noir", image: "https://picsum.photos/seed/vestcp/600/500", badge: "Tendance" },
-        { id: "6", title: "Short Sport Nylon Premium", category: "streetwear", price: "34.90", sizes: "S, M, L, XL", colors: "Bleu, Noir, Blanc", image: "https://picsum.photos/seed/short/600/500", badge: "Nouveau" },
-        { id: "7", title: "Montre Connectée HELLO 13Pro+", category: "electronique", price: "39.90", sizes: "Unique", colors: "Gris / Beige", image: "https://picsum.photos/seed/watch/600/500", badge: "Électronique" },
-        { id: "8", title: "Cagoule Therma-FIT Pro", category: "sport", price: "24.90", sizes: "Unique", colors: "Noir", image: "https://picsum.photos/seed/hood/600/500", badge: "Hiver" },
-        { id: "9", title: "Baskets Mode Argentées", category: "basket", price: "79.90", sizes: "36, 37, 38, 39, 40, 41, 42, 43, 44", colors: "Blanc / Argent", image: "https://picsum.photos/seed/sneakers/600/500", badge: "Luxe" },
-        { id: "10", title: "Sac Banane Cargo Crossbody", category: "streetwear", price: "27.90", sizes: "Unique", colors: "Kaki, Noir, Gris", image: "https://picsum.photos/seed/bag/600/500", badge: "Accessoire" },
-        { id: "11", title: "Casquette Nylon Sport", category: "streetwear", price: "19.90", sizes: "Unique", colors: "Kaki", image: "https://picsum.photos/seed/cap/600/500", badge: "Accessoire" }
-    ];
-
     let products = [];
     let subscribers = [];
     let notifications = JSON.parse(localStorage.getItem('lux_notifications')) || [];
@@ -277,14 +263,7 @@
 
     async function loadData() {
         const snap = await getDocs(collection(db, "products"));
-        if (snap.empty) {
-            for (const p of defaultProducts) {
-                await setDoc(doc(db, "products", p.id), p);
-            }
-            products = defaultProducts;
-        } else {
-            products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        }
+        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderProducts('all');
 
         const subSnap = await getDocs(collection(db, "subscribers"));
@@ -367,10 +346,42 @@
                     <div class="meta"><strong>Tailles :</strong> ${product.sizes}</div>
                     <div class="meta"><strong>Coloris :</strong> ${product.colors}</div>
                     <button class="buy-btn" onclick="openOrderModal('${product.id}')">Commander / Payer</button>
-                    ${isAdmin ? `<button class="delete-btn" onclick="deleteProduct('${product.id}')">Supprimer (Admin)</button>` : ''}
+                    ${isAdmin ? `
+                        <label class="photo-btn">
+                            📷 Changer la photo
+                            <input type="file" accept="image/*" style="display:none;" onchange="updateProductPhoto('${product.id}', event)">
+                        </label>
+                        <button class="delete-btn" onclick="deleteProduct('${product.id}')">Supprimer (Admin)</button>
+                    ` : ''}
                 </div>`;
             grid.appendChild(card);
         });
+    };
+
+    window.updateProductPhoto = function(id, event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = async function() {
+                const canvas = document.createElement('canvas');
+                const maxW = 600;
+                const scale = Math.min(maxW / img.width, 1);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const base64 = canvas.toDataURL('image/jpeg', 0.7);
+                await updateDoc(doc(db, "products", id), { image: base64 });
+                const prod = products.find(p => p.id === id);
+                if (prod) prod.image = base64;
+                renderProducts();
+                alert("✅ Vraie photo enregistrée !");
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
     };
 
     window.filterCategory = function(category, btn) {
@@ -424,13 +435,13 @@
             const img = new Image();
             img.onload = function() {
                 const canvas = document.createElement('canvas');
-                const maxW = 700;
+                const maxW = 600;
                 const scale = Math.min(maxW / img.width, 1);
                 canvas.width = img.width * scale;
                 canvas.height = img.height * scale;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                uploadedImageData = canvas.toDataURL('image/jpeg', 0.75);
+                uploadedImageData = canvas.toDataURL('image/jpeg', 0.7);
                 const prev = document.getElementById('imgPreview');
                 prev.src = uploadedImageData;
                 prev.style.display = 'block';
@@ -446,7 +457,7 @@
         const price = document.getElementById('pPrice').value.trim();
         const sizes = document.getElementById('pSizes').value.trim() || "Unique";
         const colors = document.getElementById('pColors').value.trim() || "Standard";
-        let image = document.getElementById('pImage').value.trim() || uploadedImageData || "https://picsum.photos/seed/newprod/600/500";
+        let image = uploadedImageData || "https://via.placeholder.com/600x500?text=LUX+SUPPLY";
         const category = document.getElementById('pCategory').value;
         const badge = document.getElementById('pBadge').value.trim() || "Nouveau";
 
@@ -457,7 +468,6 @@
         newProd.id = docRef.id;
         products.push(newProd);
         renderProducts();
-        closeModal('devModal');
 
         const notif = { id: Date.now(), text: `🔥 Nouveau produit : ${title} à ${price} €` };
         notifications.push(notif);
