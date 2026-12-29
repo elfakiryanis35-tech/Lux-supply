@@ -4,17 +4,17 @@ exports.handler = async (event) => {
   }
   try {
     const { text } = JSON.parse(event.body || "{}");
-    const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+    const TOKEN = "9028394901:AAH1KKsz1iBptqYK1ajA5rI-MAfJkKOrrcU";
     const CHANNEL = "@site2vetement";
-
-    if (!TOKEN) {
-      return { statusCode: 500, body: JSON.stringify({ ok: false, error: 'Token manquant' }) };
-    }
 
     const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: CHANNEL, text, parse_mode: 'HTML' })
+      body: JSON.stringify({
+        chat_id: CHANNEL,
+        text: text,
+        parse_mode: 'HTML'
+      })
     });
     const data = await res.json();
     return { statusCode: data.ok ? 200 : 400, body: JSON.stringify(data) };
