@@ -63,7 +63,7 @@
         .meta strong { color: #111; }
         .buy-btn { display: block; width: 100%; background: var(--red); color: #fff; text-align: center; padding: 0.8rem; border-radius: 12px; font-weight: 800; margin-top: 0.9rem; cursor: pointer; border: none; font-size: 0.95rem; }
         .buy-btn:hover { background: var(--red-dark); }
-        .photo-btn { display: block; width: 100%; background: #1d4ed8; color: #fff; text-align: center; padding: 0.55rem; border-radius: 10px; margin-top: 0.6rem; cursor: pointer; font-size: 0.82rem; font-weight: 700; box-sizing: border-box; }
+        .photo-btn { display: block; width: 100%; background: #1d4ed8; color: #fff; text-align: center; padding: 0.6rem; border-radius: 10px; margin-top: 0.6rem; cursor: pointer; font-size: 0.85rem; font-weight: 700; box-sizing: border-box; }
         .delete-btn { background: #111; color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 8px; margin-top: 0.4rem; cursor: pointer; width: 100%; font-size: 0.8rem; font-weight: 600; }
 
         footer { background: #111; color: #fff; padding: 2.8rem 5%; text-align: center; margin-top: 3rem; }
@@ -247,6 +247,21 @@
     const ADMIN_PASS = "Mojito30@";
     const PAYPAL_EMAIL = "elfakiryanis35@icloud.com";
 
+    // Vraies photos de vêtements / accessoires correspondant à chaque produit
+    const realClothingPhotos = {
+        "T-shirt Cœur Rouge Premium": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
+        "Crampons Football F50 Vert Néon": "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80",
+        "Crampons Football F50 Or": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80",
+        "Crampons Football F50 Blanc": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=600&q=80",
+        "Veste Sans Manches Cargo": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80",
+        "Short Sport Nylon Premium": "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=600&q=80",
+        "Montre Connectée HELLO 13Pro+": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&q=80",
+        "Cagoule Therma-FIT Pro": "https://images.unsplash.com/photo-1516826957135-700dedea698c?w=600&q=80",
+        "Baskets Mode Argentées": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80",
+        "Sac Banane Cargo Crossbody": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=80",
+        "Casquette Nylon Sport": "https://images.unsplash.com/photo-1588850561407-ed78282e89b?w=600&q=80"
+    };
+
     let emailConfig = JSON.parse(localStorage.getItem('lux_email_cfg')) || {
         service_id: "", template_id: "", public_key: ""
     };
@@ -264,6 +279,17 @@
     async function loadData() {
         const snap = await getDocs(collection(db, "products"));
         products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        // Corrige automatiquement les anciennes photos aléatoires (picsum) par de vraies photos de vêtements
+        for (const p of products) {
+            const needsFix = !p.image || p.image.includes('picsum') || p.image.includes('placeholder');
+            const matchingPhoto = realClothingPhotos[p.title];
+            if (needsFix && matchingPhoto) {
+                p.image = matchingPhoto;
+                try { await updateDoc(doc(db, "products", p.id), { image: matchingPhoto }); } catch(e) {}
+            }
+        }
+
         renderProducts('all');
 
         const subSnap = await getDocs(collection(db, "subscribers"));
@@ -338,7 +364,7 @@
             const card = document.createElement('div');
             card.className = 'card';
             card.innerHTML = `
-                <img src="${product.image}" class="card-img" onerror="this.src='https://via.placeholder.com/300x250'">
+                <img src="${product.image}" class="card-img" onerror="this.src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80'">
                 <div class="card-content">
                     <span class="badge">${product.badge || 'Nouveau'}</span>
                     <h3>${product.title}</h3>
@@ -348,7 +374,7 @@
                     <button class="buy-btn" onclick="openOrderModal('${product.id}')">Commander / Payer</button>
                     ${isAdmin ? `
                         <label class="photo-btn">
-                            📷 Changer la photo
+                            📷 Mettre ma photo exacte
                             <input type="file" accept="image/*" style="display:none;" onchange="updateProductPhoto('${product.id}', event)">
                         </label>
                         <button class="delete-btn" onclick="deleteProduct('${product.id}')">Supprimer (Admin)</button>
@@ -372,12 +398,12 @@
                 canvas.height = img.height * scale;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                const base64 = canvas.toDataURL('image/jpeg', 0.7);
+                const base64 = canvas.toDataURL('image/jpeg', 0.65);
                 await updateDoc(doc(db, "products", id), { image: base64 });
                 const prod = products.find(p => p.id === id);
                 if (prod) prod.image = base64;
                 renderProducts();
-                alert("✅ Vraie photo enregistrée !");
+                alert("✅ Ta vraie photo est enregistrée sur le site !");
             };
             img.src = e.target.result;
         };
@@ -441,7 +467,7 @@
                 canvas.height = img.height * scale;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                uploadedImageData = canvas.toDataURL('image/jpeg', 0.7);
+                uploadedImageData = canvas.toDataURL('image/jpeg', 0.65);
                 const prev = document.getElementById('imgPreview');
                 prev.src = uploadedImageData;
                 prev.style.display = 'block';
@@ -457,7 +483,7 @@
         const price = document.getElementById('pPrice').value.trim();
         const sizes = document.getElementById('pSizes').value.trim() || "Unique";
         const colors = document.getElementById('pColors').value.trim() || "Standard";
-        let image = uploadedImageData || "https://via.placeholder.com/600x500?text=LUX+SUPPLY";
+        let image = uploadedImageData || "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80";
         const category = document.getElementById('pCategory').value;
         const badge = document.getElementById('pBadge').value.trim() || "Nouveau";
 
