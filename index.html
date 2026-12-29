@@ -16,21 +16,6 @@
         }
         :root { --red: #d90429; --red-dark: #9b001a; --muted: #666; }
 
-        /* AUTH */
-        #authScreen { position: fixed; inset: 0; z-index: 3000; background: linear-gradient(135deg, #fff 0%, #efeff2 100%); display: flex; align-items: center; justify-content: center; padding: 1rem; }
-        .auth-box { background: #fff; border-radius: 24px; padding: 2.2rem; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.09); border: 1px solid rgba(0,0,0,0.05); }
-        .auth-box h1 { font-size: 1.8rem; margin-bottom: 0.3rem; letter-spacing: 1px; }
-        .auth-box h1 span { color: var(--red); }
-        .auth-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.4rem; }
-        .auth-box input { width: 100%; padding: 0.85rem; margin-bottom: 0.85rem; border: 1px solid #ddd; border-radius: 12px; font-size: 0.95rem; }
-        .auth-box button { width: 100%; padding: 0.9rem; background: var(--red); color: #fff; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 1rem; }
-        .auth-box button:hover { background: var(--red-dark); }
-        .switch-auth { text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
-        .switch-auth a { color: var(--red); cursor: pointer; font-weight: 600; }
-        .auth-msg { font-size: 0.85rem; margin-top: 0.6rem; text-align: center; color: var(--red); }
-
-        /* SITE */
-        #siteContent { display: none; }
         header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0.9rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
         .logo { font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; }
         .logo span { color: var(--red); }
@@ -38,22 +23,11 @@
         .nav-links a { text-decoration: none; color: #111; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
         .nav-links a:hover { color: var(--red); }
         .user-zone { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-        .user-zone span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
         .contact-btn { background: var(--red); color: #fff; padding: 0.5rem 0.9rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.85rem; }
-        .logout-btn { background: #111; color: #fff; border: none; padding: 0.5rem 0.9rem; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
         .dev-btn { background: #222; color: #fff; border: none; padding: 0.5rem 0.9rem; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-weight: 700; }
 
-        /* PANIER BOUTON */
-        .cart-btn {
-            position: relative; background: #111; color: #fff; border: none;
-            padding: 0.5rem 0.9rem; border-radius: 50px; cursor: pointer;
-            font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; gap: 0.3rem;
-        }
-        .cart-badge {
-            background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 900;
-            min-width: 20px; height: 20px; border-radius: 50%;
-            display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
-        }
+        .cart-btn { position: relative; background: #111; color: #fff; border: none; padding: 0.5rem 0.9rem; border-radius: 50px; cursor: pointer; font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; gap: 0.3rem; }
+        .cart-badge { background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 900; min-width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
 
         .hero { text-align: center; padding: 3rem 1rem 1.5rem; max-width: 900px; margin: auto; }
         .hero h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 0.8rem; }
@@ -85,7 +59,6 @@
         .payment-methods span { background: rgba(255,255,255,0.1); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
         .contact-info { font-size: 1.2rem; font-weight: 800; color: var(--red); margin: 0.8rem 0; }
 
-        /* MODALS */
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; justify-content: center; align-items: center; padding: 1rem; }
         .modal.active { display: flex; }
         .modal-content { background: #fff; border-radius: 20px; padding: 1.8rem; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
@@ -95,119 +68,72 @@
         .modal-content button.primary { width: 100%; padding: 0.85rem; background: var(--red); color: #fff; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; margin-top: 0.4rem; }
         .close-modal { float: right; cursor: pointer; font-size: 1.3rem; font-weight: 700; }
 
-        /* PANIER */
-        .cart-item {
-            display: flex; gap: 0.8rem; align-items: center;
-            padding: 0.8rem 0; border-bottom: 1px solid #eee;
-        }
-        .cart-item img {
-            width: 65px; height: 65px; object-fit: cover; border-radius: 10px; background: #f4f4f4;
-        }
+        .cart-item { display: flex; gap: 0.8rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid #eee; }
+        .cart-item img { width: 65px; height: 65px; object-fit: cover; border-radius: 10px; background: #f4f4f4; }
         .cart-item-info { flex: 1; }
         .cart-item-info h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.2rem; }
         .cart-item-info p { font-size: 0.78rem; color: var(--muted); }
         .qty-controls { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
         .qty-btn { background: #eee; border: none; width: 26px; height: 26px; border-radius: 6px; font-weight: 900; cursor: pointer; }
         .remove-item { background: none; border: none; color: var(--red); font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-left: 0.5rem; }
-        .cart-total-row {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #111;
-            font-size: 1.2rem; font-weight: 900;
-        }
-
-        /* NOTIFS */
-        .notif-btn { position: relative; background: #fff; border: 1px solid #ddd; border-radius: 50px; padding: 0.45rem 0.75rem; cursor: pointer; }
-        .notif-dot { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; background: var(--red); border-radius: 50%; }
-        .notif-panel { display: none; position: fixed; top: 75px; right: 5%; width: 310px; background: #fff; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.18); padding: 1rem; z-index: 1500; max-height: 380px; overflow-y: auto; border: 1px solid #eee; }
-        .notif-panel.active { display: block; }
-        .notif-item { padding: 0.65rem 0; border-bottom: 1px solid #eee; font-size: 0.83rem; }
+        .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #111; font-size: 1.2rem; font-weight: 900; }
 
         .dev-section { border-top: 1px solid #eee; margin-top: 1rem; padding-top: 1rem; }
         .dev-list { max-height: 120px; overflow-y: auto; background: #f7f7f9; padding: 0.6rem; border-radius: 10px; font-size: 0.8rem; }
         .small-note { font-size: 0.75rem; color: #777; margin-top: 0.3rem; }
 
-        @media(max-width: 768px) {
-            .nav-links { display: none; }
-            .hero h1 { font-size: 2rem; }
-        }
+        @media(max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 2rem; } }
     </style>
 </head>
 <body>
 
-<!-- ÉCRAN CONNEXION / INSCRIPTION -->
-<div id="authScreen">
-    <div class="auth-box">
-        <h1>LUX<span>SUPPLY</span></h1>
-        <p>Crée ton compte ou connecte-toi pour accéder au site</p>
-        <input type="text" id="authEmail" placeholder="Email ou Téléphone">
-        <input type="password" id="authPass" placeholder="Mot de passe">
-        <button id="authAction" onclick="handleAuth()">Se connecter</button>
-        <div class="switch-auth">
-            <span id="switchText">Pas de compte ?</span>
-            <a onclick="toggleAuthMode()">S'inscrire</a>
-        </div>
-        <p class="auth-msg" id="authMsg"></p>
+<header>
+    <div class="logo">LUX<span>SUPPLY</span></div>
+    <ul class="nav-links">
+        <li><a onclick="filterCategory('all')">Tout</a></li>
+        <li><a onclick="filterCategory('streetwear')">Streetwear</a></li>
+        <li><a onclick="filterCategory('sport')">Sport</a></li>
+        <li><a onclick="filterCategory('running')">Running</a></li>
+        <li><a onclick="filterCategory('basket')">Basket</a></li>
+        <li><a onclick="filterCategory('electronique')">Électronique</a></li>
+    </ul>
+    <div class="user-zone">
+        <button class="cart-btn" onclick="openCartModal()">🛒 Panier <span class="cart-badge" id="cartBadge">0</span></button>
+        <button id="devPanelBtn" class="dev-btn" onclick="openDevModal()">⚙️ Admin</button>
+        <a href="tel:075626916" class="contact-btn">📞 075626916</a>
     </div>
+</header>
+
+<section class="hero">
+    <h1>Vêtements & Sneakers <span>Premium</span></h1>
+    <p>Fournisseur direct. Streetwear, Sport, Running, Basket et Électronique.</p>
+</section>
+
+<div class="categories-bar">
+    <button class="cat-btn active" onclick="filterCategory('all', this)">Tout</button>
+    <button class="cat-btn" onclick="filterCategory('streetwear', this)">Streetwear</button>
+    <button class="cat-btn" onclick="filterCategory('sport', this)">Sport</button>
+    <button class="cat-btn" onclick="filterCategory('running', this)">Running</button>
+    <button class="cat-btn" onclick="filterCategory('basket', this)">Basket</button>
+    <button class="cat-btn" onclick="filterCategory('electronique', this)">Électronique</button>
 </div>
 
-<!-- SITE PRINCIPAL -->
-<div id="siteContent">
-    <header>
-        <div class="logo">LUX<span>SUPPLY</span></div>
-        <ul class="nav-links">
-            <li><a onclick="filterCategory('all')">Tout</a></li>
-            <li><a onclick="filterCategory('streetwear')">Streetwear</a></li>
-            <li><a onclick="filterCategory('sport')">Sport</a></li>
-            <li><a onclick="filterCategory('running')">Running</a></li>
-            <li><a onclick="filterCategory('basket')">Basket</a></li>
-            <li><a onclick="filterCategory('electronique')">Électronique</a></li>
-        </ul>
-        <div class="user-zone">
-            <button class="notif-btn" onclick="toggleNotifs()">🔔 <span id="notifDot" class="notif-dot" style="display:none;"></span></button>
-            <button class="cart-btn" onclick="openCartModal()">🛒 Panier <span class="cart-badge" id="cartBadge">0</span></button>
-            <span id="userDisplay"></span>
-            <button id="devPanelBtn" class="dev-btn" style="display:none;" onclick="openDevModal()">⚙️ Admin</button>
-            <a href="tel:075626916" class="contact-btn">📞 075626916</a>
-            <button class="logout-btn" onclick="logout()">Déconnexion</button>
-        </div>
-    </header>
+<section class="products-container">
+    <div class="grid" id="productGrid"></div>
+</section>
 
-    <div class="notif-panel" id="notifPanel">
-        <h4>🔔 Notifications</h4>
-        <div id="notifList"></div>
+<footer>
+    <h3>Paiement Sécurisé</h3>
+    <div class="payment-methods">
+        <span>💳 Carte Bancaire via PayPal</span>
+        <span>🅿️ PayPal (elfakiryanis35@icloud.com)</span>
     </div>
+    <p>Après paiement ou pour toute commande :</p>
+    <p class="contact-info">📞 075626916</p>
+    <p style="opacity: 0.6; font-size: 0.8rem;">© 2025 LUX SUPPLY. Tous droits réservés.</p>
+</footer>
 
-    <section class="hero">
-        <h1>Vêtements & Sneakers <span>Premium</span></h1>
-        <p>Fournisseur direct. Streetwear, Sport, Running, Basket et Électronique.</p>
-    </section>
-
-    <div class="categories-bar">
-        <button class="cat-btn active" onclick="filterCategory('all', this)">Tout</button>
-        <button class="cat-btn" onclick="filterCategory('streetwear', this)">Streetwear</button>
-        <button class="cat-btn" onclick="filterCategory('sport', this)">Sport</button>
-        <button class="cat-btn" onclick="filterCategory('running', this)">Running</button>
-        <button class="cat-btn" onclick="filterCategory('basket', this)">Basket</button>
-        <button class="cat-btn" onclick="filterCategory('electronique', this)">Électronique</button>
-    </div>
-
-    <section class="products-container">
-        <div class="grid" id="productGrid"></div>
-    </section>
-
-    <footer>
-        <h3>Paiement Sécurisé</h3>
-        <div class="payment-methods">
-            <span>💳 Carte Bancaire via PayPal</span>
-            <span>🅿️ PayPal (elfakiryanis35@icloud.com)</span>
-        </div>
-        <p>Après paiement ou pour toute commande :</p>
-        <p class="contact-info">📞 075626916</p>
-        <p style="opacity: 0.6; font-size: 0.8rem;">© 2025 LUX SUPPLY. Tous droits réservés.</p>
-    </footer>
-</div>
-
-<!-- MODAL AJOUT AU PANIER (Choix taille / coloris / quantité) -->
+<!-- MODAL AJOUT AU PANIER -->
 <div class="modal" id="addCartModal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('addCartModal')">✖</span>
@@ -223,7 +149,7 @@
     </div>
 </div>
 
-<!-- MODAL PANIER + PAIEMENT -->
+<!-- MODAL PANIER -->
 <div class="modal" id="cartModal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('cartModal')">✖</span>
@@ -245,13 +171,24 @@
 
             <button class="primary" onclick="checkoutCartPayPal()">💳 Payer tout le panier via PayPal / CB</button>
             <p class="small-note" style="text-align:center;">
-                Tu seras redirigé vers PayPal pour payer la totalité du panier (CB ou PayPal). Ensuite, envoie la capture au 075626916.
+                La commande est envoyée automatiquement sur Telegram @site2vetement, puis tu es redirigé vers PayPal.
             </p>
         </div>
     </div>
 </div>
 
-<!-- MODAL ESPACE ADMIN / DEV -->
+<!-- MODAL ADMIN (accès par mot de passe) -->
+<div class="modal" id="adminLoginModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('adminLoginModal')">✖</span>
+        <h2>⚙️ Accès Admin</h2>
+        <label>Mot de passe Admin</label>
+        <input type="password" id="adminPassInput" placeholder="Mot de passe">
+        <button class="primary" onclick="verifyAdminPass()">Entrer</button>
+    </div>
+</div>
+
+<!-- MODAL ADMIN PANEL -->
 <div class="modal" id="devModal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('devModal')">✖</span>
@@ -277,7 +214,7 @@
         <button class="primary" onclick="addProduct()">➕ Ajouter l'article + Notifier</button>
 
         <div class="dev-section">
-            <label>📧 Configuration EmailJS (envoi aux inscrits)</label>
+            <label>📧 Configuration EmailJS</label>
             <input type="text" id="ejService" placeholder="Service ID EmailJS">
             <input type="text" id="ejTemplate" placeholder="Template ID EmailJS">
             <input type="text" id="ejPublic" placeholder="Public Key EmailJS">
@@ -285,16 +222,18 @@
         </div>
 
         <div class="dev-section">
-            <label>👥 Personnes inscrites (<span id="subCount">0</span>)</label>
-            <div class="dev-list" id="subList"></div>
+            <label>🤖 Configuration Telegram</label>
+            <input type="text" id="tgToken" placeholder="Token du bot Telegram">
+            <input type="text" id="tgChannel" placeholder="Canal Telegram" value="@site2vetement">
+            <button class="primary" style="background:#222;" onclick="saveTelegramConfig()">Enregistrer config Telegram</button>
+            <button class="primary" style="background:#0f766e; margin-top:0.4rem;" onclick="testTelegram()">📨 Tester l'envoi Telegram</button>
         </div>
     </div>
 </div>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyBaKU4AB-R4DoedpLzZ_6_6WUQvphRkZ7Q",
@@ -306,11 +245,15 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
 
     const ADMIN_PASS = "Mojito30@";
     const PAYPAL_EMAIL = "elfakiryanis35@icloud.com";
+
+    let telegramConfig = {
+        token: "9028394901:AAEJ3WsvM0iGuZFahdggcU0jqbypnhfu6no",
+        channel: "@site2vetement"
+    };
 
     const realClothingPhotos = {
         "T-shirt Cœur Rouge Premium": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
@@ -332,12 +275,8 @@
     if (emailConfig.public_key) emailjs.init({ publicKey: emailConfig.public_key });
 
     let products = [];
-    let subscribers = [];
-    let notifications = JSON.parse(localStorage.getItem('lux_notifications')) || [];
     let cart = JSON.parse(localStorage.getItem('lux_cart')) || [];
-    let currentUser = null;
     let isAdmin = false;
-    let isLoginMode = true;
     let selectedProductForCart = null;
     let uploadedImageData = "";
 
@@ -356,72 +295,7 @@
 
         renderProducts('all');
         updateCartUI();
-
-        const subSnap = await getDocs(collection(db, "subscribers"));
-        subscribers = subSnap.docs.map(d => d.data().email);
-        updateSubList();
     }
-
-    window.toggleAuthMode = function() {
-        isLoginMode = !isLoginMode;
-        document.getElementById('authAction').textContent = isLoginMode ? "Se connecter" : "Créer un compte";
-        document.getElementById('switchText').textContent = isLoginMode ? "Pas de compte ?" : "Déjà un compte ?";
-        document.getElementById('authMsg').textContent = "";
-    };
-
-    window.handleAuth = async function() {
-        const email = document.getElementById('authEmail').value.trim();
-        const pass = document.getElementById('authPass').value;
-        const msg = document.getElementById('authMsg');
-        if (!email || !pass) return msg.textContent = "Remplis tous les champs.";
-
-        if (isLoginMode) {
-            if (email.toLowerCase() === "admin" && pass === ADMIN_PASS) {
-                isAdmin = true;
-                currentUser = { email: "Admin" };
-                showSite();
-                return;
-            }
-            try {
-                const cred = await signInWithEmailAndPassword(auth, email, pass);
-                isAdmin = false;
-                currentUser = { email: cred.user.email };
-                showSite();
-            } catch (e) {
-                msg.textContent = "❌ Identifiants incorrects.";
-            }
-        } else {
-            try {
-                const cred = await createUserWithEmailAndPassword(auth, email, pass);
-                isAdmin = false;
-                currentUser = { email: cred.user.email };
-                await setDoc(doc(db, "subscribers", cred.user.email), { email: cred.user.email });
-                showSite();
-            } catch (e) {
-                msg.textContent = "❌ Compte existant ou email invalide.";
-            }
-        }
-    };
-
-    function showSite() {
-        document.getElementById('authScreen').style.display = 'none';
-        document.getElementById('siteContent').style.display = 'block';
-        document.getElementById('userDisplay').textContent = currentUser.email;
-        if (isAdmin) document.getElementById('devPanelBtn').style.display = 'inline-block';
-        loadData();
-        renderNotifications();
-        updateCartUI();
-    }
-
-    window.logout = async function() {
-        try { await signOut(auth); } catch(e) {}
-        currentUser = null; isAdmin = false;
-        document.getElementById('siteContent').style.display = 'none';
-        document.getElementById('authScreen').style.display = 'flex';
-        document.getElementById('authEmail').value = ''; document.getElementById('authPass').value = '';
-        document.getElementById('devPanelBtn').style.display = 'none';
-        document.getElementById('authMsg').textContent = '';
-    };
 
     window.renderProducts = function(filter = 'all') {
         const grid = document.getElementById('productGrid'); grid.innerHTML = '';
@@ -482,7 +356,6 @@
         if (btn) btn.classList.add('active');
     };
 
-    // --- PANIER ---
     window.openAddToCartModal = function(productId) {
         const product = products.find(p => p.id === productId);
         if (!product) return;
@@ -594,33 +467,91 @@
         document.getElementById('cartModal').classList.add('active');
     };
 
-    window.checkoutCartPayPal = function() {
+    async function sendOrderToTelegram(name, address, total) {
+        const escapeHtml = (str) => String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const lines = cart.map(item => {
+            const subtotal = (item.price * item.qty).toFixed(2);
+            return `• <b>${escapeHtml(item.title)}</b>\n   Taille: ${escapeHtml(item.size)} | Coloris: ${escapeHtml(item.color)} | Qté: ${item.qty} | ${subtotal} €`;
+        });
+
+        let text = `🛒 <b>NOUVELLE COMMANDE LUX SUPPLY</b>\n\n`;
+        text += `👤 <b>Client :</b> ${escapeHtml(name)}\n`;
+        text += `📍 <b>Adresse :</b> ${escapeHtml(address)}\n\n`;
+        text += `📦 <b>Articles :</b>\n${lines.join('\n')}\n\n`;
+        text += `💰 <b>TOTAL : ${total.toFixed(2)} €</b>\n`;
+        text += `📞 Contact : 075626916`;
+
+        if (text.length > 4000) text = text.slice(0, 4000) + "\n...";
+
+        const url = `https://api.telegram.org/bot${telegramConfig.token}/sendMessage`;
+        try {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: telegramConfig.channel,
+                    text: text,
+                    parse_mode: 'HTML'
+                })
+            });
+            const data = await res.json();
+            return data.ok;
+        } catch (err) {
+            console.error("Erreur envoi Telegram:", err);
+            return false;
+        }
+    }
+
+    window.checkoutCartPayPal = async function() {
         if (cart.length === 0) return alert("Ton panier est vide.");
         const name = document.getElementById('orderName').value.trim();
         const address = document.getElementById('orderAddress').value.trim();
         if (!name || !address) return alert("Remplis ton nom et ton adresse de livraison.");
 
         const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        const sent = await sendOrderToTelegram(name, address, total);
+        if (!sent) {
+            alert("⚠️ Impossible d'envoyer la commande à Telegram. Vérifie que le bot est bien admin du canal @site2vetement.");
+        } else {
+            alert("✅ Commande envoyée au fournisseur sur Telegram !");
+        }
+
         const summary = cart.map(i => `${i.title} (${i.size}/${i.color}) x${i.qty}`).join(' | ');
         const note = `Client: ${name} | Adresse: ${address} | Articles: ${summary}`;
 
-        // Si 1 seul article -> _xclick classique, sinon _cart / _xclick avec total
         const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(note.slice(0, 250))}&amount=${total.toFixed(2)}&currency_code=EUR`;
 
         window.open(paypalUrl, '_blank');
         closeModal('cartModal');
-        alert(`✅ Redirection vers PayPal.\nTotal du panier : ${total.toFixed(2)} €\nAprès paiement, envoie ta capture au 075626916.`);
     };
 
     window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
 
     window.openDevModal = function() {
-        if (!isAdmin) return;
+        if (!isAdmin) {
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminLoginModal').classList.add('active');
+            return;
+        }
         document.getElementById('ejService').value = emailConfig.service_id || "";
         document.getElementById('ejTemplate').value = emailConfig.template_id || "";
         document.getElementById('ejPublic').value = emailConfig.public_key || "";
-        updateSubList();
+        document.getElementById('tgToken').value = telegramConfig.token || "";
+        document.getElementById('tgChannel').value = telegramConfig.channel || "@site2vetement";
         document.getElementById('devModal').classList.add('active');
+    };
+
+    window.verifyAdminPass = function() {
+        const pass = document.getElementById('adminPassInput').value;
+        if (pass === ADMIN_PASS) {
+            isAdmin = true;
+            closeModal('adminLoginModal');
+            renderProducts();
+            openDevModal();
+        } else {
+            alert("❌ Mot de passe incorrect");
+        }
     };
 
     window.handleImageFile = function(event) {
@@ -665,17 +596,11 @@
         products.push(newProd);
         renderProducts();
 
-        const notif = { id: Date.now(), text: `🔥 Nouveau produit : ${title} à ${price} €` };
-        notifications.push(notif);
-        localStorage.setItem('lux_notifications', JSON.stringify(notifications));
-        renderNotifications();
-        sendPushNotif(notif.text);
-        sendEmailsToSubscribers(newProd);
-
         document.getElementById('pTitle').value = '';
         document.getElementById('pPrice').value = '';
         uploadedImageData = '';
         document.getElementById('imgPreview').style.display = 'none';
+        alert("✅ Article ajouté !");
     };
 
     window.deleteProduct = async function(id) {
@@ -697,59 +622,35 @@
         alert("✅ Configuration EmailJS enregistrée !");
     };
 
-    function updateSubList() {
-        const countEl = document.getElementById('subCount');
-        const listEl = document.getElementById('subList');
-        if (!countEl || !listEl) return;
-        countEl.textContent = subscribers.length;
-        listEl.innerHTML = subscribers.length ? subscribers.map(e => `<div>• ${e}</div>`).join('') : "<div>Aucun inscrit pour le moment.</div>";
-    }
-
-    async function sendEmailsToSubscribers(product) {
-        if (!emailConfig.service_id || !emailConfig.template_id || !emailConfig.public_key) {
-            alert("✅ Produit ajouté !\n⚠️ Configure EmailJS dans l'espace Admin pour envoyer les mails aux inscrits.");
-            return;
-        }
-        if (subscribers.length === 0) {
-            alert("✅ Produit ajouté ! (Aucun inscrit à notifier pour l'instant)");
-            return;
-        }
-        let sent = 0;
-        for (const email of subscribers) {
-            try {
-                await emailjs.send(emailConfig.service_id, emailConfig.template_id, {
-                    to_email: email,
-                    product_title: product.title,
-                    product_price: product.price,
-                    product_category: product.category
-                });
-                sent++;
-            } catch (e) {
-                console.error("Erreur email pour", email, e);
-            }
-        }
-        alert(`✅ Produit ajouté ! ${sent}/${subscribers.length} email(s) envoyé(s) aux inscrits.`);
-    }
-
-    function requestNotifPermission() {
-        if ("Notification" in window && Notification.permission !== "granted") Notification.requestPermission();
-    }
-    function sendPushNotif(text) {
-        if ("Notification" in window && Notification.permission === "granted") new Notification("LUX SUPPLY", { body: text });
-    }
-    window.renderNotifications = function() {
-        const list = document.getElementById('notifList'); list.innerHTML = '';
-        if (notifications.length === 0) list.innerHTML = '<p style="font-size:0.8rem;color:#999;">Aucune notification</p>';
-        notifications.slice().reverse().forEach(n => {
-            const div = document.createElement('div'); div.className = 'notif-item'; div.innerHTML = n.text; list.appendChild(div);
-        });
-    };
-    window.toggleNotifs = function() {
-        document.getElementById('notifPanel').classList.toggle('active');
-        document.getElementById('notifDot').style.display = 'none';
+    window.saveTelegramConfig = function() {
+        telegramConfig = {
+            token: document.getElementById('tgToken').value.trim(),
+            channel: document.getElementById('tgChannel').value.trim() || "@site2vetement"
+        };
+        alert("✅ Configuration Telegram mise à jour !");
     };
 
-    requestNotifPermission();
+    window.testTelegram = async function() {
+        const url = `https://api.telegram.org/bot${telegramConfig.token}/sendMessage`;
+        try {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: telegramConfig.channel,
+                    text: "✅ Test LUX SUPPLY : le bot est bien connecté au canal !",
+                    parse_mode: 'HTML'
+                })
+            });
+            const data = await res.json();
+            if (data.ok) alert("✅ Message de test envoyé dans le canal Telegram !");
+            else alert("❌ Erreur Telegram : " + (data.description || "inconnue"));
+        } catch (e) {
+            alert("❌ Erreur réseau : " + e.message);
+        }
+    };
+
+    loadData();
 </script>
 </body>
 </html>
