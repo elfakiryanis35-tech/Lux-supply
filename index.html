@@ -638,20 +638,14 @@
         const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
         const summary = cart.map(i => `${i.title} (${i.size}/${i.color}) x${i.qty}`).join(' | ');
         const note = `Client: ${name} | Adresse: ${address} | Articles: ${summary}`;
-        const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(note.slice(0, 250))}&amount=${total.toFixed(2)}&currency_code=EUR`;
-
-        window.open(paypalUrl, '_blank');
-
-        const sent = await sendOrderToTelegram(name, address, total);
+        const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(note.slice(0, 250))}&amount=${total.toFixed(2)}&currency_code= 
+        const returnUrl = window.location.origin + window.location.pathname + "?paid=1";
+        const finalPaypalUrl = paypalUrl + "&return=" + encodeURIComponent(returnUrl);
+        localStorage.setItem('pendingOrder', JSON.stringify({ name, address, total, cart }));
+        window.open(finalPaypalUrl, '_blank');
         closeModal('cartModal');
-
-        if (sent) {
-            alert(`✅ Commande envoyée au fournisseur sur Telegram !\nTotal : ${total.toFixed(2)} €`);
-        } else {
-            alert(`⚠️ PayPal ouvert (${total.toFixed(2)} €), mais l'envoi Telegram a échoué.`);
-        }
+        alert(`💳 Finalisez votre paiement PayPal. La commande sera envoyée automatiquement dès votre retour.`);
     };
-
     window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
 
     window.openDevModal = function() {
