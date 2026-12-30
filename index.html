@@ -804,3 +804,185 @@ window.addEventListener('load', function() {
 </script> 
 </body>
 </html>
+<script>
+(function() {
+  var ADMIN_PASS = "Mojito30@";
+  var products = [
+    { id: "1", title: "T-shirt Cœur Rouge Premium", category: "streetwear", price: "29.90", sizes: "S, M, L, XL", colors: "Bleu marine", image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80", badge: "Best-seller" },
+    { id: "2", title: "Crampons Football F50 Vert Néon", category: "sport", price: "59.90", sizes: "39, 40, 41, 42, 43, 44, 45", colors: "Noir / Vert", image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80", badge: "Sport" },
+    { id: "3", title: "Crampons Football F50 Or", category: "sport", price: "64.90", sizes: "39, 40, 41, 42, 43, 44, 45", colors: "Or", image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80", badge: "Édition Limitée" },
+    { id: "4", title: "Crampons Football F50 Blanc", category: "sport", price: "59.90", sizes: "39, 40, 41, 42, 43, 44, 45", colors: "Blanc / Bleu", image: "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=600&q=80", badge: "Sport" },
+    { id: "5", title: "Veste Sans Manches Cargo", category: "streetwear", price: "49.90", sizes: "M, L, XL", colors: "Kaki, Violet, Gris, Noir", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80", badge: "Tendance" },
+    { id: "6", title: "Short Sport Nylon Premium", category: "streetwear", price: "34.90", sizes: "S, M, L, XL", colors: "Bleu, Noir, Blanc", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=600&q=80", badge: "Nouveau" },
+    { id: "7", title: "Montre Connectée HELLO 13Pro+", category: "electronique", price: "39.90", sizes: "Unique", colors: "Gris / Beige", image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&q=80", badge: "Électronique" },
+    { id: "8", title: "Cagoule Therma-FIT Pro", category: "sport", price: "24.90", sizes: "Unique", colors: "Noir", image: "https://images.unsplash.com/photo-1516826957135-700dedea698c?w=600&q=80", badge: "Hiver" },
+    { id: "9", title: "Baskets Mode Argentées", category: "basket", price: "79.90", sizes: "36, 37, 38, 39, 40, 41, 42, 43, 44", colors: "Blanc / Argent", image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80", badge: "Luxe" },
+    { id: "10", title: "Sac Banane Cargo Crossbody", category: "streetwear", price: "27.90", sizes: "Unique", colors: "Kaki, Noir, Gris", image: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=80", badge: "Accessoire" },
+    { id: "11", title: "Casquette Nylon Sport", category: "streetwear", price: "19.90", sizes: "Unique", colors: "Kaki", image: "https://images.unsplash.com/photo-1588850561407-ed78282e89b?w=600&q=80", badge: "Accessoire" }
+  ];
+  var isLogin = true;
+  var cart = JSON.parse(localStorage.getItem("lux_cart") || "[]");
+  var selected = null;
+
+  function showSite(email, admin) {
+    document.getElementById("authScreen").style.display = "none";
+    document.getElementById("siteContent").style.display = "block";
+    document.getElementById("userDisplay").textContent = email;
+    document.getElementById("devPanelBtn").style.display = admin ? "inline-block" : "none";
+    renderProducts("all");
+    updateCartUI();
+  }
+
+  window.toggleAuthMode = function() {
+    isLogin = !isLogin;
+    document.getElementById("authAction").textContent = isLogin ? "Se connecter" : "Créer un compte";
+    document.getElementById("switchText").textContent = isLogin ? "Pas de compte ?" : "Déjà un compte ?";
+    document.getElementById("authMsg").textContent = "";
+  };
+
+  window.handleAuth = function() {
+    var email = document.getElementById("authEmail").value.trim();
+    var pass = document.getElementById("authPass").value;
+    var msg = document.getElementById("authMsg");
+    if (!email || !pass) { msg.textContent = "Remplis tous les champs."; return; }
+    if (email.toLowerCase() === "admin" && pass === ADMIN_PASS) {
+      showSite("Admin", true);
+      return;
+    }
+    msg.textContent = "Mode secours : connecte-toi avec admin / Mojito30@";
+  };
+
+  window.logout = function() {
+    document.getElementById("siteContent").style.display = "none";
+    document.getElementById("authScreen").style.display = "flex";
+    document.getElementById("authEmail").value = "";
+    document.getElementById("authPass").value = "";
+    document.getElementById("authMsg").textContent = "";
+  };
+
+  window.renderProducts = function(filter) {
+    var f = filter || "all";
+    var grid = document.getElementById("productGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    var list = f === "all" ? products : products.filter(function(p){ return p.category === f; });
+    list.forEach(function(p) {
+      var card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML =
+        '<img src="' + p.image + '" class="card-img">' +
+        '<div class="card-content">' +
+          '<span class="badge">' + (p.badge || "Nouveau") + '</span>' +
+          '<h3>' + p.title + '</h3>' +
+          '<div class="price">' + p.price + ' €</div>' +
+          '<div class="meta"><strong>Tailles :</strong> ' + p.sizes + '</div>' +
+          '<div class="meta"><strong>Coloris :</strong> ' + p.colors + '</div>' +
+          '<button class="buy-btn" onclick="openAddToCartModal(\'' + p.id + '\')">🛒 Ajouter au panier</button>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+  };
+
+  window.filterCategory = function(cat, btn) {
+    window.renderProducts(cat);
+    document.querySelectorAll(".cat-btn").forEach(function(b){ b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+
+  window.openAddToCartModal = function(id) {
+    selected = products.find(function(p){ return p.id === id; });
+    if (!selected) return;
+    document.getElementById("addCartTitle").textContent = selected.title;
+    document.getElementById("addCartPrice").textContent = "Prix unitaire : " + selected.price + " €";
+    document.getElementById("addSize").innerHTML = selected.sizes.split(",").map(function(s){ return '<option value="'+s.trim()+'">'+s.trim()+'</option>'; }).join("");
+    document.getElementById("addColor").innerHTML = selected.colors.split(",").map(function(c){ return '<option value="'+c.trim()+'">'+c.trim()+'</option>'; }).join("");
+    document.getElementById("addCartModal").classList.add("active");
+  };
+
+  window.confirmAddToCart = function() {
+    if (!selected) return;
+    var size = document.getElementById("addSize").value;
+    var color = document.getElementById("addColor").value;
+    var qty = parseInt(document.getElementById("addQty").value) || 1;
+    var existing = cart.find(function(i){ return i.productId === selected.id && i.size === size && i.color === color; });
+    if (existing) { existing.qty += qty; }
+    else {
+      cart.push({ productId: selected.id, title: selected.title, price: parseFloat(selected.price), image: selected.image, size: size, color: color, qty: qty });
+    }
+    localStorage.setItem("lux_cart", JSON.stringify(cart));
+    updateCartUI();
+    closeModal("addCartModal");
+    alert("✅ Article ajouté au panier !");
+  };
+
+  window.updateCartUI = function() {
+    var badge = document.getElementById("cartBadge");
+    var totalCount = cart.reduce(function(s,i){ return s + i.qty; }, 0);
+    if (badge) badge.textContent = totalCount;
+    var list = document.getElementById("cartItemsList");
+    var totalEl = document.getElementById("cartTotalAmount");
+    var checkoutZone = document.getElementById("cartCheckoutZone");
+    if (!list) return;
+    list.innerHTML = "";
+    if (cart.length === 0) {
+      list.innerHTML = '<p style="color:#777;padding:1rem 0;">Votre panier est vide.</p>';
+      if (checkoutZone) checkoutZone.style.display = "none";
+      return;
+    }
+    if (checkoutZone) checkoutZone.style.display = "block";
+    var total = 0;
+    cart.forEach(function(item, index) {
+      var sub = item.price * item.qty;
+      total += sub;
+      var div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML =
+        '<img src="'+item.image+'">' +
+        '<div class="cart-item-info">' +
+          '<h4>'+item.title+'</h4>' +
+          '<p>Taille : '+item.size+' | Coloris : '+item.color+'</p>' +
+          '<p><strong>'+item.price.toFixed(2)+' €</strong> × '+item.qty+' = <strong>'+sub.toFixed(2)+' €</strong></p>' +
+          '<div class="qty-controls">' +
+            '<button class="qty-btn" onclick="changeCartQty('+index+',-1)">−</button>' +
+            '<span>'+item.qty+'</span>' +
+            '<button class="qty-btn" onclick="changeCartQty('+index+',1)">+</button>' +
+            '<button class="remove-item" onclick="removeCartItem('+index+')">Supprimer</button>' +
+          '</div>' +
+        '</div>';
+      list.appendChild(div);
+    });
+    if (totalEl) totalEl.textContent = total.toFixed(2) + " €";
+  };
+
+  window.changeCartQty = function(i, d) {
+    if (!cart[i]) return;
+    cart[i].qty += d;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    localStorage.setItem("lux_cart", JSON.stringify(cart));
+    updateCartUI();
+  };
+  window.removeCartItem = function(i) {
+    cart.splice(i, 1);
+    localStorage.setItem("lux_cart", JSON.stringify(cart));
+    updateCartUI();
+  };
+  window.openCartModal = function() {
+    updateCartUI();
+    document.getElementById("cartModal").classList.add("active");
+  };
+  window.closeModal = function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove("active");
+  };
+  window.openDevModal = function() {
+    document.getElementById("devModal").classList.add("active");
+  };
+  window.checkoutCartPayPal = function() {
+    alert("Mode secours : paiement indisponible tant que le module Firebase n'est pas réparé.");
+  };
+  window.toggleNotifs = function() {
+    var p = document.getElementById("notifPanel");
+    if (p) p.classList.toggle("active");
+  };
+})();
+</script>
