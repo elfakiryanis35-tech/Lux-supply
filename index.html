@@ -779,5 +779,16 @@ window.checkoutCartPayPal = async function() {
 
     requestNotifPermission();
 </script>
+   <script>
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    if (typeof window.handleAuth !== 'function') {
+      alert("DIAGNOSTIC : handleAuth est INTROUVABLE. Le script module ne s'est pas chargé.");
+    } else {
+      alert("DIAGNOSTIC : handleAuth est bien chargé.");
+    }
+  }, 2000);
+});
+</script> 
 </body>
 </html>
