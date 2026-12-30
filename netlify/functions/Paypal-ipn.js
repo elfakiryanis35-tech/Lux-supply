@@ -1,8 +1,8 @@
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 
 const PAYPAL_EMAIL = "elfakiryanis35@icloud.com";
 
-export async function handler(event) {
+export async function handler(event) { connectLambda(event);
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
   try {
     let bodyText = event.body || "";
