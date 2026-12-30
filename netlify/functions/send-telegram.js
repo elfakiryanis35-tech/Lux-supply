@@ -1,36 +1,22 @@
-exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: 'Method Not Allowed' };
-  }
+import { getStore } from "@netlify/blobs";
 
+export async function handler(event) {
+  if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
   try {
-    const { text } = JSON.parse(event.body || "{}");
-    const TOKEN ="9028394901:AAE7TDCgGglegKF3r1dq9OgdBKDDh_ONO0E";
-                   
-    const CHAT_ID = "@site2vetement";
-
-    const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: text,
-        parse_mode: 'HTML'
-      })
-    });
-
-    const data = await res.json();
-
+    const order = JSON.parse(event.body || "{}");
+    const orderId = "ORD-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    const store = getStore("lux-orders");
+    await store.set("order:" + orderId, JSON.stringify(order));
     return {
       statusCode: 200,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ok: true, orderId: orderId })
     };
   } catch (err) {
     return {
       statusCode: 500,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ok: false, description: err.message })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ok: false, error: err.message })
     };
   }
-};
+}
