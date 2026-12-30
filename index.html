@@ -626,26 +626,26 @@
         if (text.length > 4000) text = text.slice(0, 4000) + "\n...";
 
         const data = await callTelegramProxy(text);
-        return data.ok === true;
-    }
+        return data.ok ===
 
-    window.checkoutCartPayPal = async function() {
-        if (cart.length === 0) return alert("Ton panier est vide.");
-        const name = document.getElementById('orderName').value.trim();
-        const address = document.getElementById('orderAddress').value.trim();
-        if (!name || !address) return alert("Remplis ton nom et ton adresse de livraison.");
 
-        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        const summary = cart.map(i => `${i.title} (${i.size}/${i.color}) x${i.qty}`).join(' | ');
-        const note = `Client: ${name} | Adresse: ${address} | Articles: ${summary}`;
-        const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(note.slice(0, 250))}&amount=${total.toFixed(2)}&currency_code= 
-        const returnUrl = window.location.origin + window.location.pathname + "?paid=1";
-        const finalPaypalUrl = paypalUrl + "&return=" + encodeURIComponent(returnUrl);
-        localStorage.setItem('pendingOrder', JSON.stringify({ name, address, total, cart }));
-        window.open(finalPaypalUrl, '_blank');
-        closeModal('cartModal');
-        alert(`💳 Finalisez votre paiement PayPal. La commande sera envoyée automatiquement dès votre retour.`);
-    };
+window.checkoutCartPayPal = async function() {
+    if (cart.length === 0) return alert("Ton panier est vide.");
+    const name = document.getElementById("orderName").value.trim();
+    const address = document.getElementById("orderAddress").value.trim();
+    if (!name || !address) return alert("Remplis ton nom et ton adresse de livraison.");
+
+    const total = cart.reduce(function(sum, item) { return sum + item.price * item.qty; }, 0);
+    const summary = cart.map(function(i) { return i.title + " (" + i.size + "/" + i.color + ") x" + i.qty; }).join(" | ");
+    const note = "Client: " + name + " | Adresse: " + address + " | Articles: " + summary;
+    const paypalUrl = "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=" + encodeURIComponent(PAYPAL_EMAIL) + "&item_name=" + encodeURIComponent(note.slice(0, 250)) + "&amount=" + total.toFixed(2) + "&currency_code=EUR";
+    const returnUrl = window.location.origin + window.location.pathname + "?paid=1";
+    const finalPaypalUrl = paypalUrl + "&return=" + encodeURIComponent(returnUrl);
+    localStorage.setItem("pendingOrder", JSON.stringify({ name: name, address: address, total: total, cart: cart }));
+    window.open(finalPaypalUrl, "_blank");
+    closeModal("cartModal");
+    alert("💳 Finalisez votre paiement PayPal. La commande sera envoyée automatiquement dès votre retour.");
+};
     window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
 
     window.openDevModal = function() {
