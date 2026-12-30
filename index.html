@@ -644,7 +644,7 @@ import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, upda
 window.checkoutCartPayPal = async function() {
     if (cart.length === 0) return alert("Ton panier est vide.");
     const name = document.getElementById("orderName").value.trim();
-    const address = document.getElementById("orderAddress").value.trim();
+    const address = document.getElementById("orderAddress").value.trim();return data.ok === true;
     if (!name || !address) return alert("Remplis ton nom et ton adresse de livraison.");
 
     const total = cart.reduce(function(sum, item) { return sum + item.price * item.qty; }, 0);
@@ -657,7 +657,11 @@ window.checkoutCartPayPal = async function() {
     window.open(finalPaypalUrl, "_blank");
     closeModal("cartModal");
     alert("💳 Finalisez votre paiement PayPal. La commande sera envoyée automatiquement dès votre retour.");
+};    closeModal("cartModal");
+    alert("💳 Finalisez votre paiement PayPal. La commande sera envoyée automatiquement dès votre retour.");
 };
+
+window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
     window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
 
     window.openDevModal = function() {
