@@ -5,7 +5,8 @@ exports.handler = async (event) => {
 
   try {
     const { text } = JSON.parse(event.body || "{}");
-    const TOKEN = "9028394901:AAF8Q5g67kGwxIds00k6gV3fKxWRuU8Xxw";
+    const TOKEN ="9028394901:AAE7TDCgGglegKF3r1dq9OgdBKDDh_ONO0E";
+                   
     const CHAT_ID = "@site2vetement";
 
     const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
