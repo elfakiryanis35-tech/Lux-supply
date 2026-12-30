@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+window.addEventListener('error', function(e) {
+  var msg = e.message || (e.target && e.target.src ? 'Impossible de charger : ' + e.target.src : 'Erreur script');
+  alert('ERREUR JS : ' + msg + ' | ligne ' + (e.lineno || '?'));
+}, true);
+window.addEventListener('unhandledrejection', function(e) {
+  alert('ERREUR PROMESSE : ' + (e.reason && (e.reason.message || e.reason) || 'inconnue'));
+});
+</script>
     <title>LUX SUPPLY - Fournisseur Premium</title>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
@@ -300,6 +309,9 @@ import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, upda
         "Sac Banane Cargo Crossbody": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=80",
         "Casquette Nylon Sport": "https://images.unsplash.com/photo-1588850561407-ed78282e89b?w=600&q=80"
     };
+    if (emailConfig.public_key && typeof emailjs !== "undefined") {
+    emailjs.init({ publicKey: emailConfig.public_key });
+}
 
     const defaultProducts = [
         { id: "1", title: "T-shirt Cœur Rouge Premium", category: "streetwear", price: "29.90", sizes: "S, M, L, XL", colors: "Bleu marine", image: realClothingPhotos["T-shirt Cœur Rouge Premium"], badge: "Best-seller" },
